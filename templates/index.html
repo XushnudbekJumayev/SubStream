@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FastAPI Subtitle Overlay</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding: 50px; background-color: #1a1a1a; color: white; }
+        .container { background: #2d2d2d; padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        input { margin-bottom: 15px; display: block; width: 100%; }
+        video { margin-top: 30px; width: 100%; max-width: 800px; border-radius: 10px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>FastAPI Movie Subtitler</h2>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <label>Select Movie (MP4):</label>
+            <input type="file" name="video" accept="video/mp4" required>
+
+            <label>Select Subtitles (SRT/VTT):</label>
+            <input type="file" name="subtitle" accept=".srt,.vtt" required>
+
+            <button type="submit">Load Video</button>
+        </form>
+    </div>
+
+    <br>
+
+    {% if video_url %}
+    <div>
+        <video controls crossorigin="anonymous">
+            <source src="{{ video_url }}" type="video/mp4">
+            <track label="German Subtitles" kind="subtitles" srclang="de" src="{{ subtitle_url }}" default>
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    {% endif %}
+
+</body>
+</html>
